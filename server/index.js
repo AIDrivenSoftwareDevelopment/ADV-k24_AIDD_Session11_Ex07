@@ -121,10 +121,15 @@ createServer(async (request, response) => {
     const clashStmt = db.prepare(
       "SELECT id FROM bookings WHERE room_id = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?",
     );
+    const ownerClashStmt = db.prepare(
+      "SELECT id FROM bookings WHERE owner = ? AND date = ? AND status = 'booked' AND start_time < ? AND end_time > ?",
+    );
 
     if (!repeatWeekly) {
       const clash = clashStmt.get(roomId, date, endTime, startTime);
       if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+      const ownerClash = ownerClashStmt.get(owner, date, endTime, startTime);
+      if (ownerClash) return send(response, 409, {error: 'Bạn đã có lịch đặt ở phòng khác trong khung giờ này'});
       db.prepare("INSERT INTO bookings (room_id, owner, title, date, start_time, end_time, status) VALUES (?, ?, ?, ?, ?, ?, 'booked')").run(
         roomId, owner, title, date, startTime, endTime,
       );
@@ -137,24 +142,43 @@ createServer(async (request, response) => {
 
     const candidateDates = generateWeeklyDates(date, weeks);
     const conflictDates = [];
+    const roomConflictDates = [];
+    const ownerConflictDates = [];
     const availableDates = [];
     for (const candidateDate of candidateDates) {
-      if (clashStmt.get(roomId, candidateDate, endTime, startTime)) {
+      const hasRoomClash = Boolean(clashStmt.get(roomId, candidateDate, endTime, startTime));
+      const hasOwnerClash = Boolean(ownerClashStmt.get(owner, candidateDate, endTime, startTime));
+      if (hasRoomClash || hasOwnerClash) {
         conflictDates.push(candidateDate);
+        if (hasRoomClash) roomConflictDates.push(candidateDate);
+        if (hasOwnerClash) ownerConflictDates.push(candidateDate);
       } else {
         availableDates.push(candidateDate);
       }
     }
 
     if (availableDates.length === 0) {
-      return send(response, 409, {error: 'Tất cả các tuần được chọn đều đã có lịch đặt'});
+      const allConflictMsg =
+        ownerConflictDates.length > 0 && roomConflictDates.length === 0
+          ? 'Bạn đã có lịch đặt ở phòng khác trong tất cả các tuần được chọn'
+          : ownerConflictDates.length > 0
+            ? 'Tất cả các tuần được chọn đều bị trùng lịch phòng hoặc trùng lịch của bạn'
+            : 'Tất cả các tuần được chọn đều đã có lịch đặt';
+      return send(response, 409, {error: allConflictMsg});
     }
 
     if (conflictDates.length > 0 && !skipConflicts) {
+      const partialConflictMsg =
+        ownerConflictDates.length > 0 && roomConflictDates.length === 0
+          ? 'Bạn đã có lịch đặt ở phòng khác ở một số tuần được chọn'
+          : ownerConflictDates.length > 0
+            ? 'Một số tuần bị trùng lịch phòng hoặc trùng lịch của bạn ở phòng khác'
+            : 'Một số tuần đã có lịch đặt';
       return send(response, 409, {
-        error: 'Một số tuần đã có lịch đặt',
+        error: partialConflictMsg,
         partialConflict: true,
         conflictDates,
+        ownerConflictDates,
         availableDates,
       });
     }
