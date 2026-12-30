@@ -1,0 +1,157 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (472.7141ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (21.971ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (27.5262ms)
+✔ hai lịch liền kề đều được nhận (18.1085ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (20.9981ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (11.7921ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (23.5781ms)
+✔ hủy lịch không tồn tại trả 404 (8.7079ms)
+✖ cùng một người không được đặt hai phòng khác nhau trùng giờ bắt đầu (493.8616ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+✖ cùng một người không được đặt hai phòng khác nhau chồng một phần giờ (lệch giờ bắt đầu) (21.6741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+✔ hai người khác nhau vẫn đặt được hai phòng khác nhau cùng khung giờ (25.1782ms)
+✔ cùng một người đặt hai phòng khác nhau khung giờ liền kề thì được chấp nhận (19.4711ms)
+✔ lịch đã hủy của cùng người ở phòng khác không chặn việc đặt mới (33.7135ms)
+✖ đặt lặp hằng tuần vướng lịch của chính người đặt ở phòng khác báo partialConflict và cho phép bỏ qua tuần vướng (20.5317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:61:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+✖ đặt lặp hằng tuần mà mọi tuần đều vướng lịch của chính người đặt ở phòng khác bị từ chối 409 (23.6086ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:97:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 15
+ℹ suites 0
+ℹ pass 11
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1120.1766
+
+✖ failing tests:
+
+test at tests\one-room-per-person.test.js:9:1
+✖ cùng một người không được đặt hai phòng khác nhau trùng giờ bắt đầu (493.8616ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\one-room-per-person.test.js:18:1
+✖ cùng một người không được đặt hai phòng khác nhau chồng một phần giờ (lệch giờ bắt đầu) (21.6741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\one-room-per-person.test.js:47:1
+✖ đặt lặp hằng tuần vướng lịch của chính người đặt ở phòng khác báo partialConflict và cho phép bỏ qua tuần vướng (20.5317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:61:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\one-room-per-person.test.js:83:1
+✖ đặt lặp hằng tuần mà mọi tuần đều vướng lịch của chính người đặt ở phòng khác bị từ chối 409 (23.6086ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/AI_DRIVEN_BTVN/Session11/ex07/app/tests/one-room-per-person.test.js:97:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual'
+  }
